@@ -1,12 +1,11 @@
 import Redis from "ioredis";
 import { env } from "../config/env";
-import { logger } from "../config/logger";
 
 export const redis = new Redis(env.REDIS_URL, {
   maxRetriesPerRequest: 2,
-  lazyConnect: true
-});
-
-redis.on("error", (err) => {
-  logger.error({ err }, "Redis error");
+  lazyConnect: true,
+  enableOfflineQueue: false,
+  retryStrategy: () => null,
+  reconnectOnError: () => false,
+  connectTimeout: 1000
 });

@@ -12,16 +12,17 @@ import {
   resetPasswordSchema
 } from "./auth.validation";
 import { requireAuth } from "../../middleware/auth";
+import { asyncHandler } from "../../utils/asyncHandler";
 
 const router = Router();
 
-router.post("/register", authRateLimiter, validateBody(registerSchema), AuthController.register);
-router.post("/login", authRateLimiter, validateBody(loginSchema), AuthController.login);
-router.post("/refresh", authRateLimiter, validateBody(refreshSchema), AuthController.refreshToken);
-router.post("/logout", authRateLimiter, validateBody(logoutSchema), AuthController.logout);
-router.get("/me", requireAuth, AuthController.me);
-router.post("/change-password", requireAuth, authRateLimiter, validateBody(changePasswordSchema), AuthController.changePassword);
-router.post("/forgot-password", authRateLimiter, validateBody(forgotPasswordSchema), AuthController.forgotPassword);
-router.post("/reset-password", authRateLimiter, validateBody(resetPasswordSchema), AuthController.resetPassword);
+router.post("/register", authRateLimiter, validateBody(registerSchema), asyncHandler(AuthController.register));
+router.post("/login", authRateLimiter, validateBody(loginSchema), asyncHandler(AuthController.login));
+router.post("/refresh", authRateLimiter, validateBody(refreshSchema), asyncHandler(AuthController.refreshToken));
+router.post("/logout", authRateLimiter, validateBody(logoutSchema), asyncHandler(AuthController.logout));
+router.get("/me", requireAuth, asyncHandler(AuthController.me));
+router.post("/change-password", requireAuth, authRateLimiter, validateBody(changePasswordSchema), asyncHandler(AuthController.changePassword));
+router.post("/forgot-password", authRateLimiter, validateBody(forgotPasswordSchema), asyncHandler(AuthController.forgotPassword));
+router.post("/reset-password", authRateLimiter, validateBody(resetPasswordSchema), asyncHandler(AuthController.resetPassword));
 
 export default router;
