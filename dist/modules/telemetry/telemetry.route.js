@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../../middleware/auth");
+const validate_1 = require("../../middleware/validate");
+const telemetry_controller_1 = require("./telemetry.controller");
+const telemetry_validation_1 = require("./telemetry.validation");
+const router = (0, express_1.Router)();
+router.post("/ingest", (0, validate_1.validateBody)(telemetry_validation_1.ingestTelemetrySchema), telemetry_controller_1.TelemetryController.ingest);
+router.get("/admin", auth_1.requireAuth, (0, auth_1.requireRole)("admin"), (0, validate_1.validateQuery)(telemetry_validation_1.telemetryQuerySchema), telemetry_controller_1.TelemetryController.adminList);
+exports.default = router;

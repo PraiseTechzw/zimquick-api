@@ -1,0 +1,28 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_route_1 = __importDefault(require("../modules/auth/auth.route"));
+const users_route_1 = __importDefault(require("../modules/users/users.route"));
+const devices_route_1 = __importDefault(require("../modules/devices/devices.route"));
+const contacts_route_1 = __importDefault(require("../modules/contacts/contacts.route"));
+const bundles_route_1 = __importDefault(require("../modules/bundles/bundles.route"));
+const transactions_route_1 = __importDefault(require("../modules/transactions/transactions.route"));
+const activity_route_1 = __importDefault(require("../modules/activity/activity.route"));
+const settings_route_1 = __importDefault(require("../modules/settings/settings.route"));
+const telemetry_route_1 = __importDefault(require("../modules/telemetry/telemetry.route"));
+const admin_route_1 = __importDefault(require("../modules/admin/admin.route"));
+const router = (0, express_1.Router)();
+router.use("/auth", auth_route_1.default);
+router.use("/users", users_route_1.default);
+router.use("/devices", devices_route_1.default);
+router.use("/contacts", contacts_route_1.default);
+router.use("/bundles", bundles_route_1.default);
+router.use("/transactions", transactions_route_1.default);
+router.use("/activity", activity_route_1.default);
+router.use("/settings", settings_route_1.default);
+router.use("/telemetry", telemetry_route_1.default);
+router.use("/admin", admin_route_1.default);
+exports.default = router;

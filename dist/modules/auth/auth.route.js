@@ -1,0 +1,18 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_controller_1 = require("./auth.controller");
+const rateLimit_1 = require("../../middleware/rateLimit");
+const validate_1 = require("../../middleware/validate");
+const auth_validation_1 = require("./auth.validation");
+const auth_1 = require("../../middleware/auth");
+const router = (0, express_1.Router)();
+router.post("/register", rateLimit_1.authRateLimiter, (0, validate_1.validateBody)(auth_validation_1.registerSchema), auth_controller_1.AuthController.register);
+router.post("/login", rateLimit_1.authRateLimiter, (0, validate_1.validateBody)(auth_validation_1.loginSchema), auth_controller_1.AuthController.login);
+router.post("/refresh", rateLimit_1.authRateLimiter, (0, validate_1.validateBody)(auth_validation_1.refreshSchema), auth_controller_1.AuthController.refreshToken);
+router.post("/logout", rateLimit_1.authRateLimiter, (0, validate_1.validateBody)(auth_validation_1.logoutSchema), auth_controller_1.AuthController.logout);
+router.get("/me", auth_1.requireAuth, auth_controller_1.AuthController.me);
+router.post("/change-password", auth_1.requireAuth, rateLimit_1.authRateLimiter, (0, validate_1.validateBody)(auth_validation_1.changePasswordSchema), auth_controller_1.AuthController.changePassword);
+router.post("/forgot-password", rateLimit_1.authRateLimiter, (0, validate_1.validateBody)(auth_validation_1.forgotPasswordSchema), auth_controller_1.AuthController.forgotPassword);
+router.post("/reset-password", rateLimit_1.authRateLimiter, (0, validate_1.validateBody)(auth_validation_1.resetPasswordSchema), auth_controller_1.AuthController.resetPassword);
+exports.default = router;

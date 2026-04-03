@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../../middleware/auth");
+const admin_controller_1 = require("./admin.controller");
+const router = (0, express_1.Router)();
+router.use(auth_1.requireAuth, (0, auth_1.requireRole)("admin"));
+router.get("/summary", admin_controller_1.AdminController.summary);
+router.get("/transactions/volume", admin_controller_1.AdminController.volume);
+router.get("/transactions/failure-rate", admin_controller_1.AdminController.failures);
+router.get("/operators/top", admin_controller_1.AdminController.operators);
+router.get("/failures/reasons", admin_controller_1.AdminController.failureReasons);
+router.get("/bundles/usage", admin_controller_1.AdminController.bundleUsage);
+router.get("/users/active", admin_controller_1.AdminController.activeUsers);
+exports.default = router;

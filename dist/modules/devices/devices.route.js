@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../../middleware/auth");
+const validate_1 = require("../../middleware/validate");
+const devices_controller_1 = require("./devices.controller");
+const devices_validation_1 = require("./devices.validation");
+const router = (0, express_1.Router)();
+router.post("/", auth_1.requireAuth, (0, validate_1.validateBody)(devices_validation_1.registerDeviceSchema), devices_controller_1.DevicesController.register);
+router.get("/", auth_1.requireAuth, devices_controller_1.DevicesController.list);
+router.patch("/:id", auth_1.requireAuth, (0, validate_1.validateParams)(devices_validation_1.deviceIdParamSchema), (0, validate_1.validateBody)(devices_validation_1.updateDeviceSchema), devices_controller_1.DevicesController.update);
+router.delete("/:id", auth_1.requireAuth, (0, validate_1.validateParams)(devices_validation_1.deviceIdParamSchema), devices_controller_1.DevicesController.revoke);
+exports.default = router;

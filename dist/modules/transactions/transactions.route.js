@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../../middleware/auth");
+const validate_1 = require("../../middleware/validate");
+const transactions_controller_1 = require("./transactions.controller");
+const transactions_validation_1 = require("./transactions.validation");
+const router = (0, express_1.Router)();
+router.post("/", auth_1.requireAuth, (0, validate_1.validateBody)(transactions_validation_1.createIntentSchema), transactions_controller_1.TransactionsController.createIntent);
+router.get("/", auth_1.requireAuth, (0, validate_1.validateQuery)(transactions_validation_1.listTransactionsQuerySchema), transactions_controller_1.TransactionsController.list);
+router.get("/:id", auth_1.requireAuth, (0, validate_1.validateParams)(transactions_validation_1.transactionIdParamSchema), transactions_controller_1.TransactionsController.getOne);
+router.patch("/:id/status", auth_1.requireAuth, (0, validate_1.validateParams)(transactions_validation_1.transactionIdParamSchema), (0, validate_1.validateBody)(transactions_validation_1.updateStatusSchema), transactions_controller_1.TransactionsController.updateStatus);
+router.post("/:id/retry", auth_1.requireAuth, (0, validate_1.validateParams)(transactions_validation_1.transactionIdParamSchema), transactions_controller_1.TransactionsController.retry);
+exports.default = router;

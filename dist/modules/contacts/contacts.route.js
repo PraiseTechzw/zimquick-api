@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../../middleware/auth");
+const validate_1 = require("../../middleware/validate");
+const contacts_controller_1 = require("./contacts.controller");
+const contacts_validation_1 = require("./contacts.validation");
+const router = (0, express_1.Router)();
+router.post("/", auth_1.requireAuth, (0, validate_1.validateBody)(contacts_validation_1.createContactSchema), contacts_controller_1.ContactsController.create);
+router.get("/", auth_1.requireAuth, contacts_controller_1.ContactsController.list);
+router.get("/recent", auth_1.requireAuth, (0, validate_1.validateQuery)(contacts_validation_1.recentContactsQuerySchema), contacts_controller_1.ContactsController.recent);
+router.patch("/:id", auth_1.requireAuth, (0, validate_1.validateParams)(contacts_validation_1.contactParamSchema), (0, validate_1.validateBody)(contacts_validation_1.updateContactSchema), contacts_controller_1.ContactsController.update);
+router.patch("/:id/favorite", auth_1.requireAuth, (0, validate_1.validateParams)(contacts_validation_1.contactParamSchema), contacts_controller_1.ContactsController.favorite);
+router.delete("/:id", auth_1.requireAuth, (0, validate_1.validateParams)(contacts_validation_1.contactParamSchema), contacts_controller_1.ContactsController.remove);
+exports.default = router;

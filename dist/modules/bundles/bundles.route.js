@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../../middleware/auth");
+const validate_1 = require("../../middleware/validate");
+const bundles_controller_1 = require("./bundles.controller");
+const bundles_validation_1 = require("./bundles.validation");
+const router = (0, express_1.Router)();
+router.get("/public", (0, validate_1.validateQuery)(bundles_validation_1.bundleFilterSchema), bundles_controller_1.BundlesController.publicList);
+router.get("/admin", auth_1.requireAuth, (0, auth_1.requireRole)("admin"), (0, validate_1.validateQuery)(bundles_validation_1.bundleFilterSchema), bundles_controller_1.BundlesController.adminList);
+router.post("/admin", auth_1.requireAuth, (0, auth_1.requireRole)("admin"), (0, validate_1.validateBody)(bundles_validation_1.createBundleSchema), bundles_controller_1.BundlesController.create);
+router.patch("/admin/:id", auth_1.requireAuth, (0, auth_1.requireRole)("admin"), (0, validate_1.validateParams)(bundles_validation_1.bundleIdParamSchema), (0, validate_1.validateBody)(bundles_validation_1.updateBundleSchema), bundles_controller_1.BundlesController.update);
+router.delete("/admin/:id", auth_1.requireAuth, (0, auth_1.requireRole)("admin"), (0, validate_1.validateParams)(bundles_validation_1.bundleIdParamSchema), bundles_controller_1.BundlesController.disable);
+exports.default = router;
